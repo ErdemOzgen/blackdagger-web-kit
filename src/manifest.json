@@ -1,90 +1,11 @@
 {
-    "author": "ErdemOzgen",
-    "name": "BLACKDAGGER BPTK",
-    "short_name": "BLACKDAGGER BPTK",
-    "description": "Blackdagger Penetration Testing Kit",
-    "version": "1.0.6",
-    "manifest_version": 3,
-    "incognito": "split",
-    "background": {
-        "service_worker": "app.js",
-        "type": "module"
-    },
-    "content_security_policy": {
-        "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals;"
-    },
-    "sandbox": {
-        "pages": [
-            "bptk/browser/showhtml.html"
-        ]
-    },
-    "content_scripts": [
-        {
-            "matches": [
-                "<all_urls>"
-            ],
-            "js": [
-                "bptk/packages/browser-polyfill/browser-polyfill.min.js"
-            ],
-            "all_frames": true,
-            "run_at": "document_start",
-            "match_about_blank": true
-        },
-        {
-            "matches": [
-                "<all_urls>"
-            ],
-            "js": [
-                "bptk/content.js"
-            ],
-            "all_frames": true,
-            "run_at": "document_start",
-            "match_about_blank": true
-        }
-    ],
-    "permissions": [
-        "activeTab",
-        "cookies",
-        "notifications",
-        "storage",
-        "unlimitedStorage",
-        "tabs",
-        "webRequest",
-        "background",
-        "debugger",
-        "scripting",
-        "declarativeNetRequest",
-        "declarativeNetRequestWithHostAccess"
-    ],
-    "host_permissions": [
-        "<all_urls>",
-        "*://*/*"
-    ],
-    "icons": {
-        "128": "bptk/browser/assets/images/icon.png"
-    },
-    "action": {
-        "default_icon": {
-            "128": "bptk/browser/assets/images/icon.png"
-        },
-        "default_title": "Blackdagger Penetration Testing Kit",
-        "default_popup": "bptk/browser/index.html"
-    },
-    "options_ui": {
-        "page": "bptk/browser/settings.html",
-        "open_in_tab": false
-    },
-    "web_accessible_resources": [
-        {
-            "resources": [
-                "bptk/*.js",
-                "bptk/*.map",
-                "bptk/*.png",
-                "bptk/*.json"
-            ],
-            "matches": [
-                "<all_urls>"
-            ]
-        }
-    ]
+  "manifest_version": 3,
+  "name": "BlackDagger Companion",
+  "version": "2.4.2",
+  "icons": { "128": "companion/blackdagger.png" },
+  "action": {
+    "default_icon": "companion/blackdagger.png",
+    "default_popup": "companion/panel.html"
+  },
+  "background": { "service_worker": "companion/worker.js", "type": "module" }
 }

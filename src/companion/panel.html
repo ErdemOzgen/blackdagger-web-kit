@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BlackDagger Companion</title>
+    <link rel="icon" href="blackdagger.png" type="image/png" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body class="popup bd">
+    <main>
+      <header>
+        <span>Connections</span>
+      </header>
+      <div class="content">
+        <div class="row spread">
+          <h1>Web Kit</h1>
+          <span class="tag default">Read only</span>
+        </div>
+        <p>Project status · No site access</p>
+        <details open>
+          <summary>Local pairing</summary>
+          <label
+            >Management base<input value="http://127.0.0.1:8080/" id="base"
+          /></label>
+          <label
+            >Single-use code<input
+              id="code"
+              type="password"
+              autocomplete="off" /></label
+          ><button id="pair">Pair</button>
+        </details>
+        <section class="card" aria-live="polite"></section>
+        <button id="refresh" class="primary">Refresh status</button>
+        <a id="manage" hidden target="_blank" rel="noopener"
+          >Manage connections ↗</a
+        >
+        <a target="_blank" rel="noopener" href="demo.html"
+          >Open recording demo ↗</a
+        >
+      </div>
+    </main>
+  </body>
+</html>

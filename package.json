@@ -1,49 +1,12 @@
 {
-    "name": "BPTK",
-    "version": "8.0.0",
-    "type": "module",
-    "description": "",
-    "main": "app.js",
-    "author": "ErdemOzgen",
-    "license": "",
-    "repository": "",
-    "scripts": {
-        "build": "npx npm-check-updates -u && npm install &&  npm run build_src && npm run build_waf",
-        "build_src": "webpack --config misc/webpack.config.js && node ./script/build_src.js",
-        "build_waf": "node ./script/build_waf.js",
-        "build_pkg": "npm run build && node ./script/build_pkg.js"
-    },
-    "resolutions": {},
-    "dependencies": {
-        "@babel/core": "latest",
-        "@babel/preset-env": "latest",
-        "archiver": "latest",
-        "babel-loader": "latest",
-        "clone-git-repo": "latest",
-        "codemirror-minified": "latest",
-        "copy-webpack-plugin": "latest",
-        "crypto-es": "latest",
-        "cypress": "latest",
-        "datatables.net": "^2.2.2",
-        "datatables.net-dt": "^2.2.2",
-        "fomantic-ui": "latest",
-        "fs-extra": "latest",
-        "jose": "latest",
-        "jquery": "latest",
-        "mermaid": "latest",
-        "npm": "^11.2.0",
-        "request": "latest",
-        "retire": "latest",
-        "swagger-editor": "latest",
-        "wappalyzer": "^7.0.3",
-        "webextension-polyfill": "latest",
-        "webpack": "^5.98.0"
-    },
-    "devDependencies": {
-        "@playwright/test": "latest",
-        "@types/node": "latest",
-        "ts-loader": "latest",
-        "typescript": "latest",
-        "webpack-cli": "latest"
-    }
+  "name": "blackdagger-companion",
+  "version": "2.4.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-workspace": "node script/sync_workspace.js",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node script/build_pkg.js",
+    "build_pkg": "node script/build_pkg.js"
+  }
 }
