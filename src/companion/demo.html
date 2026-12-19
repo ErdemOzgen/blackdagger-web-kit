@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BlackDagger · Recording demo</title>
+    <link rel="icon" href="blackdagger.png" type="image/png" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="demo.js"></script>
+  </head>
+  <body class="bd">
+    <div id="workspace"></div>
+    <div class="demo" id="demo-content">
+      <div class="row spread">
+        <h1>Monthly overview</h1>
+        <button id="revoke">Revoke demo access</button>
+      </div>
+      <div class="columns">
+        <section class="panel" id="report">
+          <small>Demo workspace</small>
+          <h2>Report summary</h2>
+          <p>Open Reports, choose a period and check the summary.</p>
+          <div class="row">
+            <button id="reports-tab" class="primary">Reports</button
+            ><label
+              >Period<select id="period" disabled>
+                <option value="">Select a period</option>
+                <option value="this-month">This month</option>
+              </select></label
+            >
+          </div>
+          <table id="summary-table" hidden>
+            <caption>
+              Summary
+            </caption>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Reports</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>This month</td>
+                <td>3</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="count">No actions yet</p>
+          <button id="expect">Assert Summary visible</button>
+        </section>
+        <section class="panel recorder" id="recorder">
+          <div class="row spread">
+            <h2>Selected tab recorder</h2>
+            <strong id="state" class="tag" role="status">Stopped</strong>
+          </div>
+          <div class="row">
+            <button id="record">Record</button><button id="pause">Pause</button
+            ><button id="stop">Stop</button>
+          </div>
+          <label
+            >Local command<input
+              id="intent"
+              placeholder="Open Reports, select This month, then wait for Summary" /></label
+          ><button id="preview">Preview draft</button>
+          <small id="sequence">Review sequence</small>
+          <ol></ol>
+          <div class="row">
+            <button id="approve">Approve</button
+            ><button id="play" class="primary">Replay once</button>
+          </div>
+          <p>Each replay needs approval. Switching tabs clears permission.</p>
+        </section>
+      </div>
+      <pre aria-label="Replay results"></pre>
+    </div>
+  </body>
+</html>
