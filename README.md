@@ -1,37 +1,42 @@
 # BlackDagger Web Kit · Chromium Companion
 
-**Web Kit 2.4.2** is the optional Manifest V3 Chromium companion for **BlackDagger v3** portable management (API v2). Pairing grants least-privilege, read-only visibility into authorized project workflow summaries without requesting general website permissions. Recording and replay are isolated to the bundled local demonstration tab under explicit per-replay human approval.
+**Web Kit 2.4.2** is the optional Manifest V3 Chromium companion for **BlackDagger v3** (`3.0.0-local`). It pairs with your local BlackDagger workspace via a single-use code to show live, read-only workflow status in a popup—with zero broad website permissions—and includes an approval-gated local demonstration recorder.
 
-See the [build matrix](../blackdagger/docs/source/components/build-matrix.rst) for the verified Chromium package digest. Firefox, Safari, and mobile runtimes remain unverified.
+## Key Capabilities
 
-## What's New in v3
+- **Least-privilege pairing**: Single-use 2-minute pairing codes from **Connections** issue scoped, in-memory API v2 read grants with instant revocation and zero access to page cookies or storage.
+- **Native BlackDagger design system**: Shares the exact dark theme, authentic BlackDagger emblem, and bundled Inter fonts synced straight from `blackdagger` via `npm run sync-workspace`.
+- **Approval-gated demo recorder**: Operates strictly on its bundled local demonstration page, halts on ambiguous controls, and requires explicit human approval before every single replay.
+- **Reproducible packaging**: `npm run build` creates a deterministic `dist/companion.zip` from an explicit file allowlist, verified by automated unit and scenario tests (`npm test`).
 
-- **Least-privilege API v2 pairing**: Single-use two-minute pairing codes issued from **Connections** create in-memory read-only grants with immediate revocation and zero page cookie/storage access.
-- **Unified BlackDagger design system**: Shares the authentic dark theme, BlackDagger emblem, and bundled Inter fonts synced directly from the core workspace via `npm run sync-workspace`.
-- **Scoped, approval-gated demo recorder**: Records only allowlisted controls on the bundled demonstration document, halts on ambiguous controls, and requires fresh human approval before every single replay.
-- **Deterministic packaging**: `npm run build` produces a reproducible `dist/companion.zip` from an explicit positive file list, verified by automated unit and UI tests.
+## Build & Install Locally
 
-## Build the local package
+Requires Node 22.14.0+ and Python 3.9+.
 
-Use Node 22.14.0 and Python 3.9+ to run `npm test` and `npm run build`. Unpack `dist/companion.zip` into a fresh directory and load only that directory in a disposable Chromium profile. See the [companion walkthrough](../blackdagger/docs/source/components/web-kit.rst) in a shared checkout.
+```sh
+npm test
+npm run build
+```
 
-## Pair and verify a run
+Extract `dist/companion.zip` into a fresh folder and load it as an unpacked extension in a local Chromium profile. See the [Web Kit walkthrough](../blackdagger/docs/source/components/web-kit.rst) and [verified build matrix](../blackdagger/docs/source/components/build-matrix.rst) (Chromium desktop & narrow viewports verified; Firefox, Safari, and mobile browsers remain unverified).
 
-1. Open **Connections** in the local BlackDagger management UI.
-2. Select **Copy address** in the Web Kit card, then **Create code**.
-3. In the Web Kit popup, expand **Local pairing**, paste the address including its base path, and enter the single-use code within two minutes.
-4. Run a template such as **Response times** in BlackDagger, open the paired popup, and follow the run link to verify matching workflow and run IDs.
+## Pair With BlackDagger
 
-Choose **Manage connections** to return to the workspace. Revoking access in BlackDagger immediately clears summary access in the popup.
+1. Start BlackDagger (`./bin/blackdagger start-all`) and open **Connections**.
+2. In the **Web Kit** card, click **Copy address**, then **Create code**.
+3. Open the Web Kit popup, expand **Local pairing**, paste the address (including any base path), and enter the 2-minute single-use code.
+4. Run a workflow such as **Response times** in BlackDagger, refresh the popup, and follow the run link to verify matching workflow and run IDs.
 
-## Record the bundled demonstration
+Revoking access from **Connections** immediately clears status access in the popup.
 
-Select **Open recording demo** to open the bundled local workspace tab (**Reports**, **Recorder**, and **Sequence**). No external website permissions are requested.
+## Local Recording Demo
 
-1. Choose **Record**, interact with **Reports**, **This month**, and **Assert Summary visible**, then **Stop** to inspect the structured draft.
-2. Enter the supported local command phrase in English or Turkish (the interface stays strictly English), then choose **Approve** and **Replay once**.
-3. Changing tabs, editing the draft, pausing playback, or restarting the extension worker clears approval and requires a fresh decision. Select **Revoke demo access** at any time to clear the draft and local results.
+Click **Open recording demo** in the popup to try the isolated demonstration tab (**Reports**, **Recorder**, **Sequence**):
 
-## Keep the shared theme in sync
+1. Click **Record**, interact with **Reports → This month → Assert Summary visible**, then **Stop** to review the structured draft.
+2. Enter the supported command phrase in English or Turkish (the UI remains English), then choose **Approve** and **Replay once**.
+3. Switching tabs, editing the draft, pausing playback, or restarting the extension worker invalidates approval automatically. Click **Revoke demo access** anytime to wipe local results.
 
-After changing shared UI assets in `blackdagger`, run `npm run sync-workspace` with both repositories checked out side by side, review the diff, run `npm test`, and rebuild `dist/companion.zip`. Release parity checks compare the shared JavaScript, dark CSS, BlackDagger logo, four local Inter font files, and license byte-for-byte with `blackdagger`.
+## Keep Shared Assets in Sync
+
+After modifying shared UI assets in `blackdagger`, run `npm run sync-workspace` with both repos side by side, review the diff, run `npm test`, and rebuild `dist/companion.zip`. Release checks verify byte-for-byte parity across shared JS, dark CSS, logo, and bundled Inter fonts.
